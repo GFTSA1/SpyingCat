@@ -22,11 +22,11 @@ class Target(models.Model):
 
 
 class Mission(models.Model):
-    cat = models.ForeignKey(Cat, on_delete=models.SET_NULL, default=None, blank=True, null=True)
+    cat = models.ForeignKey(
+        Cat, on_delete=models.SET_NULL, default=None, blank=True, null=True
+    )
     targets = models.ManyToManyField(Target)
     is_completed = models.BooleanField(default=False)
 
     def __str__(self):
         return f"Mission by {self.cat.name if self.cat else 'Unknown'}"
-
-

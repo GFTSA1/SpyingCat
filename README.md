@@ -1,7 +1,14 @@
 This is a Cat Spy project. 
 
-Please install all dependencies from requirements:
+You can run this project with:
 
-pip install -r requirements.txt.
+- Building a docker image:
 
-I have used drf for this task. Postman tests are located in Postman directory. I have made some test data with it.
+docker build . -t cats
+- Running this image
+
+docker run -p 8000:8000 cats
+
+
+I have used DRF for this task. Postman tests are located in Postman directory. I have made some test data with it.
+Also, I have provided Sqlite database for the sake of testing this task faster.

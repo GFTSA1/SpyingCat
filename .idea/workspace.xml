@@ -5,14 +5,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="a97c5f94-1652-493e-b763-3d55426714d5" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/pythonProject.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cats/serializers.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/cats/urls.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/pythonProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/pythonProject.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cats/apps.py" beforeDir="false" afterPath="$PROJECT_DIR$/cats/apps.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cats/migrations/0001_initial.py" beforeDir="false" afterPath="$PROJECT_DIR$/cats/migrations/0001_initial.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cats/migrations/0002_rename_complete_state_mission_is_completed_and_more.py" beforeDir="false" afterPath="$PROJECT_DIR$/cats/migrations/0002_rename_complete_state_mission_is_completed_and_more.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cats/migrations/0003_alter_mission_cat.py" beforeDir="false" afterPath="$PROJECT_DIR$/cats/migrations/0003_alter_mission_cat.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cats/migrations/0004_remove_mission_target_mission_targets.py" beforeDir="false" afterPath="$PROJECT_DIR$/cats/migrations/0004_remove_mission_target_mission_targets.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cats/migrations/0005_alter_mission_cat.py" beforeDir="false" afterPath="$PROJECT_DIR$/cats/migrations/0005_alter_mission_cat.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cats/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/cats/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cats/serializers.py" beforeDir="false" afterPath="$PROJECT_DIR$/cats/serializers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cats/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/cats/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/cats/views.py" beforeDir="false" afterPath="$PROJECT_DIR$/cats/views.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catspy/asgi.py" beforeDir="false" afterPath="$PROJECT_DIR$/catspy/asgi.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catspy/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/catspy/settings.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catspy/urls.py" beforeDir="false" afterPath="$PROJECT_DIR$/catspy/urls.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/catspy/wsgi.py" beforeDir="false" afterPath="$PROJECT_DIR$/catspy/wsgi.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/manage.py" beforeDir="false" afterPath="$PROJECT_DIR$/manage.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -23,17 +38,17 @@
     <option name="RECENT_TEMPLATES">
       <list>
         <option value="Python Script" />
+        <option value="Dockerfile" />
       </list>
     </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 2
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
   <component name="ProjectId" id="2pZ7pj7rQ0xP8pP28xCqVK0EOiX" />
-  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -43,17 +58,30 @@
     "Python.serializers.executor": "Run",
     "RunOnceActivity.OpenProjectViewOnStart": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "master"
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master",
+    "last_opened_file_path": "/home/gfts/PycharmProjects/Spy_cat",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-5a2391486177-d3b881c8e49f-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-233.13763.11" />
+        <option value="bundled-js-predefined-d6986cc7102b-9c94529fcfe0-JavaScript-PY-252.26199.168" />
+        <option value="bundled-python-sdk-b3d66beaba9a-c6efb3732140-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.26199.168" />
       </set>
     </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="StructureViewState">
+    <option name="selectedTab" value="Logical" />
+  </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
       <changelist id="a97c5f94-1652-493e-b763-3d55426714d5" name="Changes" comment="" />
@@ -61,7 +89,11 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1732961928369</updated>
+      <workItem from="1759237432458" duration="8781000" />
     </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
 </project>

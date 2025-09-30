@@ -4,20 +4,19 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('cats', '0001_initial'),
+        ("cats", "0001_initial"),
     ]
 
     operations = [
         migrations.RenameField(
-            model_name='mission',
-            old_name='complete_state',
-            new_name='is_completed',
+            model_name="mission",
+            old_name="complete_state",
+            new_name="is_completed",
         ),
         migrations.RenameField(
-            model_name='target',
-            old_name='complete_state',
-            new_name='is_completed',
+            model_name="target",
+            old_name="complete_state",
+            new_name="is_completed",
         ),
     ]

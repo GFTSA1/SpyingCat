@@ -1,5 +1,5 @@
-from rest_framework import status
-from rest_framework.viewsets import ModelViewSet
+from rest_framework import generics, mixins, status
+from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
 import requests
@@ -7,70 +7,79 @@ from cats.models import Cat, Mission, Target
 from cats.serializers import CatSerializer, MissionSerializer, TargetSerializer
 
 
-class CatsView(ModelViewSet):
+class ListCreateCatsView(
+    generics.GenericAPIView, mixins.ListModelMixin, mixins.CreateModelMixin
+):
     queryset = Cat.objects.all()
     serializer_class = CatSerializer
-    pagination_class = None
 
-    def create(self, request, *args, **kwargs):
-        request_cat_api = requests.get("https://api.thecatapi.com/v1/breeds")
-        breeds_json = request_cat_api.json()
+    def get(self, requset, *args, **kwargs):
+        return self.list(requset, *args, **kwargs)
+
+    def post(self, request, *args, **kwargs):
+        breeds_json = requests.get("https://api.thecatapi.com/v1/breeds").json()
         breed_names = {breed["name"].lower() for breed in breeds_json}
-        breed_for_validation = request.data.get('breed')
+        breed_for_validation = request.data.get("breed")
 
         if breed_for_validation.lower() in breed_names:
             return super().create(request, *args, **kwargs)
         else:
             return Response(
-                {"error": f"The breed '{request.data.get('breed')}' is not a valid breed."},
-                status=status.HTTP_400_BAD_REQUEST
+                {
+                    "error": f"The breed '{request.data.get('breed')}' is not a valid breed."
+                },
+                status=status.HTTP_400_BAD_REQUEST,
             )
 
 
-class MissionView(ModelViewSet):
+class RetrieveUpdateDestroyCatView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Cat.objects.all()
+    serializer_class = CatSerializer
+
+    def patch(self, request, pk=None, *args, **kwargs):
+        if request.data.get("salary") is not None and request.data.get("salary") < 0:
+            return Response(
+                {"error": "Salary is expected to be greater than 0."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if (
+            request.data.get("breed") is not None
+            or request.data.get("name") is not None
+            or request.data.get("experience") is not None
+        ):
+            return Response(
+                {"error": "You can only update the salary field"},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        return self.partial_update(request, pk, *args, **kwargs)
+
+
+class MissionView(
+    generics.GenericAPIView, mixins.ListModelMixin, mixins.CreateModelMixin
+):
     queryset = Mission.objects.all()
     serializer_class = MissionSerializer
-    pagination_class = None
+
+    def post(self, requset, *args, **kwargs):
+        return self.create(requset, *args, **kwargs)
+
+
+class UpdateDestroyMission(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Mission.objects.all()
+    serializer_class = MissionSerializer
 
     def destroy(self, request, *args, **kwargs):
         instance = self.get_object()
         if instance.cat is not None:
             return Response(
-                data={'Mission after assigning to a cat is not deletable'},
+                data={"Mission after assigning to a cat is not deletable"},
                 status=400,
             )
         self.perform_destroy(instance)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-class TargetView(ModelViewSet):
+class TargetUpdateView(generics.UpdateAPIView):
     queryset = Target.objects.all()
     serializer_class = TargetSerializer
-    pagination_class = None
-
-    def update(self, request, *args, **kwargs):
-        partial = kwargs.pop('partial', False)
-        target = self.get_object()
-        if target.is_completed is True:
-            return Response(
-                data={'Targets after completion is not editable.'},
-                status=400,
-            )
-        if self.is_related_mission_completed(target):
-            return Response(
-                data={'Targets after mission completion is not editable.'},
-                status=400,
-            )
-
-        serializer = self.get_serializer(target, data=request.data, partial=partial)
-        serializer.is_valid(raise_exception=True)
-        self.perform_update(serializer)
-        return Response(serializer.data)
-
-    @classmethod
-    def is_related_mission_completed(cls, target: Target):
-        related_missions = Mission.objects.filter(targets__id=target.pk)
-        if not related_missions:
-            return False
-
-        return related_missions.first().is_completed

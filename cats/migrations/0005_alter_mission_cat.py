@@ -5,15 +5,20 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('cats', '0004_remove_mission_target_mission_targets'),
+        ("cats", "0004_remove_mission_target_mission_targets"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='mission',
-            name='cat',
-            field=models.ForeignKey(blank=True, default=None, null=True, on_delete=django.db.models.deletion.SET_NULL, to='cats.cat'),
+            model_name="mission",
+            name="cat",
+            field=models.ForeignKey(
+                blank=True,
+                default=None,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                to="cats.cat",
+            ),
         ),
     ]
